@@ -1,6 +1,6 @@
 # Plataforma Multi-Ambiente Parametrizada en AWS con Terraform — AUY1103
 
-Repositorio del portafolio de Infraestructura como Código (IaC) en **Amazon Web Services (AWS)** desarrollado por **Hugo Cuellar** para la asignatura **Infraestructura como Código I (AUY1103)**, Duoc UC.
+Repositorio del portafolio de Infraestructura como Código (IaC) en **Amazon Web Services (AWS)** desarrollado por **Leonardo Ortiz** para la asignatura **Infraestructura como Código I (AUY1103)**, Duoc UC.
 
 A partir de una única base de código modular en HCL, la solución aprovisiona, escala, protege y desmantela de forma declarativa una arquitectura web de tres capas con observabilidad y estado remoto en **cuatro ambientes independientes** (`dev`, `qa`, `staging` y `prod`), parametrizando tamaños de instancia EC2/RDS, regiones AWS y políticas de seguridad.
 

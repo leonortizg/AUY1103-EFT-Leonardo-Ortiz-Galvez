@@ -25,7 +25,7 @@ variable "project_slug" {
 variable "owner" {
   type        = string
   description = "Responsable del backend remoto para las etiquetas de gobierno."
-  default     = "Hugo Cuellar"
+  default     = "Leonardo Ortiz"
 }
 
 variable "enable_dynamodb_lock" {

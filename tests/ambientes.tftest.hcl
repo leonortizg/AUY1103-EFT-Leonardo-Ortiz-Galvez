@@ -89,7 +89,7 @@ run "dev_base" {
   }
 
   assert {
-    condition     = local.tags_comunes.Environment == "DEV" && local.tags_comunes.Owner == "Hugo Cuellar"
+    condition     = local.tags_comunes.Environment == "DEV" && local.tags_comunes.Owner == "Leonardo Ortiz"
     error_message = "Etiquetas comunes mal construidas en dev."
   }
 
