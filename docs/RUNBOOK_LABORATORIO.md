@@ -10,7 +10,7 @@
 ## 0. Pre-chequeo Previo al Examen (Antes de las 19:00 h)
 
 1. Confirmar que el repositorio público está accesible sin autenticación:
-   `https://github.com/hcuellar-cl/AUY1103-EFT-Hugo-Cuellar`
+   `https://github.com/leonortizg/AUY1103-EFT-Leonardo-Ortiz-Galvez`
 2. Iniciar **AWS Academy Learner Lab** y verificar luz verde (*AWS Details → AWS CLI*).
 3. Guardar las credenciales temporales de la sesión en un archivo local fuera del repositorio (por ejemplo `../credentials.env`) y cargarlas sin exponerlas:
    ```bash
@@ -46,8 +46,8 @@
 ### Paso 1 — Clonar y verificar pruebas unitarias offline (sin costo)
 
 ```bash
-git clone https://github.com/hcuellar-cl/AUY1103-EFT-Hugo-Cuellar.git
-cd AUY1103-EFT-Hugo-Cuellar
+git clone https://github.com/leonortizg/AUY1103-EFT-Leonardo-Ortiz-Galvez.git
+cd AUY1103-EFT-Leonardo-Ortiz-Galvez
 
 # Inspeccionar evolución Ítem I (v1.0-base-ep3) -> Ítem II (v2.0-eft-final)
 git log --oneline --decorate
