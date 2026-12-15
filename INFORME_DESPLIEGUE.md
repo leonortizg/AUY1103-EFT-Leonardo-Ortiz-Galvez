@@ -130,12 +130,17 @@ La plataforma cumplió el ciclo de vida completo en AWS con un solo código para
 
 | Indicador | Peso | Evidencias (sección) |
 | --- | --- | --- |
-| IL2.1.1 / IL2.1.2 — Despliegue y parametrización | 7 / 8 | 3.5, 3.7, 3.11 |
-| IE2.3.1 — Backend remoto y bloqueo de estado | 10 | 3.4, 3.6 |
-| IE2.3.2 — Detección y corrección de drift | 10 | 3.9, 3.10 |
-| IE3.1.1 / IE3.1.2 — Módulos, funciones y validaciones | 10 / 10 | 3.1, 3.7 |
-| IL3.3.1 / IL3.3.2 — Pruebas automatizadas | 7 / 8 | 3.1 |
-| IL4.1.1 / IL4.1.2 — Debugging y resolución de incidencias | 7 / 8 | 3.2, 3.3, sección 4 |
-| IE5.2.1 / IE5.2.2 — Verificación y desmantelamiento | 7 / 8 | 3.8, 3.11, 3.12 |
+| IL2.1.1 — Comandos clave de Terraform | 7 | 3.1, 3.5, 3.6, 3.7, 3.12 |
+| IL2.1.2 — Ciclo de vida completo | 8 | 3.5, 3.9, 3.10, 3.12 |
+| IE2.3.1 — Backend para el almacenamiento del estado | 10 | 3.4, 3.5, 3.6 |
+| IE2.3.2 — Corrección de discrepancias (drift) | 10 | 3.9, 3.10 |
+| IE3.1.1 — Recursos AWS diversos | 10 | 3.5, 3.7, 3.11 (VPC, EC2, ALB, RDS, S3, SSM, CloudWatch) |
+| IE3.1.2 — Código modular y data sources | 10 | 3.1, 3.6 (6 data sources); módulos en README secciones 1 y 5.2 |
+| IL3.3.1 — Debugging: identificar errores | 7 | 3.2, 3.3, sección 4 |
+| IL3.3.2 — Debugging: aplicar correcciones | 8 | 3.3, 3.10, sección 4 |
+| IL4.1.1 — Selección de módulos del registro público | 7 | README sección 5.1 (terraform-aws-modules/vpc/aws ~> 5.0) |
+| IL4.1.2 — Integración de módulos | 8 | 3.5 (init descarga el módulo), 3.11 |
+| IE5.2.1 — Funciones internas para descomponer problemas | 7 | README sección 7 |
+| IE5.2.2 — Legibilidad con funciones internas | 8 | 3.7 (salidas construidas con funciones); README sección 7 |
 
 El backend S3/DynamoDB quedó activo para conservar el historial del estado. Se elimina con `./scripts/eft.ps1 -Accion destruir -IncluirBackend`.
