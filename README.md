@@ -42,7 +42,9 @@ El historial de Git preserva de forma trazable la transición desde el portafoli
 │   ├── arquitectura_eft.drawio.xml
 │   ├── arquitectura_eft.png
 │   ├── DRIFT_Y_DEBUGGING.md
-│   └── RUNBOOK_LABORATORIO.md
+│   ├── INSTRUCTIVO_SCRIPT.md       # Instalación de herramientas y uso de scripts/eft.ps1
+│   ├── RUNBOOK_LABORATORIO.md
+│   └── evidencias/                 # Capturas del despliegue, drift y destroy en AWS
 ├── env/                            # Perfiles declarativos para los 4 ambientes
 │   ├── dev.tfvars
 │   ├── qa.tfvars
@@ -52,6 +54,7 @@ El historial de Git preserva de forma trazable la transición desde el portafoli
 │   ├── seguridad/                  # Módulo local refactorizado para los 5 Security Groups
 │   └── servidor/                   # Módulo local EC2 + EBS gp3 cifrado + IMDSv2
 ├── scripts/
+│   ├── eft.ps1                     # Orquestador PowerShell: pruebas, backend, deploy, drift y destroy
 │   └── test_rds.py                 # Verificador de conectividad y persistencia en RDS MySQL
 ├── templates/
 │   ├── static_web.sh.tftpl         # User data Apache2 parametrizado con templatefile()
@@ -193,5 +196,7 @@ terraform plan -var-file="env/qa.tfvars" \
 ## 8. Gestión de *Drift*, *Debugging* y Verificación Automatizada
 
 - **Guía paso a paso de laboratorio (Sala F204):** [docs/RUNBOOK_LABORATORIO.md](docs/RUNBOOK_LABORATORIO.md).
+- **Ejecución automatizada con PowerShell (`scripts/eft.ps1`):** instalación de herramientas y uso del script en [docs/INSTRUCTIVO_SCRIPT.md](docs/INSTRUCTIVO_SCRIPT.md).
+- **Evidencias del despliegue en AWS (despliegue, verificación, *drift* y *destroy*):** [docs/evidencias/](docs/evidencias/).
 - **Protocolo de *drift* y catálogo de 5 incidencias reales de *debugging*:** [docs/DRIFT_Y_DEBUGGING.md](docs/DRIFT_Y_DEBUGGING.md).
 - **Suite declarativa offline (`tests/ambientes.tftest.hcl`):** validada con `terraform test` (**12 escenarios aprobados, 0 fallos**), cubriendo `dev`, `qa`, `staging`, `prod`, *override* de instancia y región (`us-west-2`), *override* de políticas de seguridad, persistencia/restauración RDS y 5 casos de rechazo esperado (`ambiente`, `región`, `CIDR`, `t3.micro` en `prod` y SSH `0.0.0.0/0` en `prod`).
