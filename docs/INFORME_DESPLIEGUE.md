@@ -46,6 +46,8 @@ Comandos: `terraform fmt -check -recursive`, `terraform validate`, `terraform te
 
 El bootstrap del backend falló con `AccessDenied` en `s3:CreateBucket` y `dynamodb:CreateTable`. El ARN del error muestra el rol `assumed-role/runserver`, que no tiene permisos: la terminal del Learner Lab no sirve para desplegar. Se pasó a AWS CloudShell.
 
+![AccessDenied con el rol runserver](evidencias/02_debug_backend_accessdenied_rol_terminal.png)
+
 ### 3.3 Debugging: credenciales obsoletas en CloudShell
 
 En CloudShell, un `~/.aws/credentials` antiguo tenía prioridad sobre el rol de sesión y producía `InvalidClientTokenId`. Se exportó `AWS_SHARED_CREDENTIALS_FILE` y `AWS_CONFIG_FILE` hacia una ruta vacía, sin borrar el archivo. `aws sts get-caller-identity` confirmó el rol `voclabs`.
@@ -60,7 +62,13 @@ En CloudShell, un `~/.aws/credentials` antiguo tenía prioridad sobre el rol de 
 
 ### 3.5 Init con backend S3, plan y apply
 
-`terraform init -backend-config=backend.hcl` y `terraform plan -var-file=env/dev.tfvars -out=dev.tfplan` dieron **Plan: 47 to add, 0 to change, 0 to destroy**. `terraform apply dev.tfplan` terminó con **Apply complete! Resources: 47 added** en 9 min 13 s (RDS es el recurso más lento).
+`terraform init -backend-config=backend.hcl` y `terraform plan -var-file=env/dev.tfvars -out=dev.tfplan` dieron **Plan: 47 to add, 0 to change, 0 to destroy**.
+
+![Init remoto y plan de 47 recursos](evidencias/05_init_backend_s3_y_plan_47_recursos.png)
+
+`terraform apply dev.tfplan` terminó con **Apply complete! Resources: 47 added** en 9 min 13 s (RDS es el recurso más lento).
+
+![Apply de 47 recursos](evidencias/06_apply_dev_47_recursos.png)
 
 ### 3.6 Estado remoto
 
