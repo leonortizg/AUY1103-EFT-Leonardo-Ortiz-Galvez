@@ -53,7 +53,7 @@ variable "proyecto" {
 variable "integrantes" {
   type        = list(string)
   description = "Lista de responsables para etiquetado y renderizado del sitio estático."
-  default     = ["hugo cuellar"]
+  default     = ["leonardo ortiz"]
 
   validation {
     condition     = length(var.integrantes) >= 1
