@@ -1,6 +1,6 @@
 # Informe de despliegue EFT AUY1103
 
-Leonardo Ortiz · 15 de diciembre de 2026 · Informe PDF: [INFORME_EFT_AUY1103_Leonardo_Ortiz.pdf](INFORME_EFT_AUY1103_Leonardo_Ortiz.pdf)
+Leonardo Ortiz · 15 de diciembre de 2026 · Informe PDF: [INFORME_EFT_AUY1103_Leonardo_Ortiz.pdf](<INFORME_EFT_AUY1103_Leonardo_Ortiz (1).pdf>)
 
 ## 1. Resumen ejecutivo
 
